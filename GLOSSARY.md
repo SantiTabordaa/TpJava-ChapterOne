@@ -43,3 +43,53 @@ _Avoid_: Comentario, crítica, calificación
 **Denuncia**:
 Reporte interno de un **Lector** sobre contenido de otro usuario (como una **Reseña**) para evaluación por un **Administrador**; su estado y motivo solo son visibles para moderación.
 _Avoid_: Reporte, queja, reclamo
+
+## Catálogo bibliográfico
+
+**Libro**:
+Obra bibliográfica registrada en el catálogo, asociada a uno o más **Autores** y **Géneros**, y opcionalmente a una **Saga** mediante un número de tomo.
+_Avoid_: Ejemplar, título (como entidad), obra
+
+**Autor**:
+Persona creadora de uno o más **Libros** del catálogo, con datos biográficos y fotografía.
+_Avoid_: Escritor, creador
+
+**Género**:
+Categoría literaria que clasifica a los **Libros** (relación muchos a muchos) y define la temática principal de un **Club**.
+_Avoid_: Categoría, etiqueta, tag, temática (como entidad)
+
+**Saga**:
+Serie o colección ordenada que agrupa **Libros** relacionados identificados por número de tomo (`nroTomo`).
+_Avoid_: Serie, colección, trilogía
+
+**Valoración**:
+Promedio derivado de los puntajes de las **Reseñas** de un **Libro**; se calcula dinámicamente en aplicación y no se almacena como columna en la base de datos.
+_Avoid_: Rating, puntuación promedio, estrellas
+
+## Lecturas y reseñas
+
+**Lectura**:
+Registro del seguimiento personal que un usuario autenticado lleva sobre un **Libro**, con estado `quiero leer`, `leyendo` o `leido` y fechas de inicio y fin.
+_Avoid_: Progreso, estado de lectura, lista (como entidad)
+
+**Reseña**:
+Opinión escrita y puntaje numérico asociados uno a uno a una **Lectura**; puede recibir una **Denuncia**.
+_Avoid_: Review, crítica, comentario (sobre un libro)
+
+## Actividad de club y moderación
+
+**Libro del mes**:
+**Libro** elegido para la lectura grupal de un **Club** durante un período `YYYY-MM`; debe pertenecer al **Género** del club.
+_Avoid_: Lectura actual, libro activo
+
+**Historial de club**:
+Registro cronológico de los **Libros del mes** seleccionados por un **Club** en cada período `YYYY-MM`.
+_Avoid_: Cronograma, agenda de lecturas
+
+**Posteo de club**:
+Publicación realizada por un **Miembro** en el muro de debate de un **Club**; admite edición y puede recibir una **Denuncia**.
+_Avoid_: Post, mensaje, hilo, publicación del muro
+
+**Denuncia**:
+Reporte de contenido inapropiado registrado sobre una **Reseña** o un **Posteo de club** (marca booleana y motivo textual) para moderación.
+_Avoid_: Reporte, flag, reclamo
